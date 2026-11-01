@@ -3,10 +3,9 @@
 ***Bản hợp nhất** — nguồn chân lý duy nhất, phải khớp về cả repo app, repo worker lẫn
 Obsidian. File này dành cho huynh (và cả hai CC khi cần dựng lại) — không phải tài liệu cho Gú.*
 
-- **App** *(Mac ghi dòng này)*: **Prod (máy Gú) = v1.44.1** (cài 2026-10-26, lên thẳng từ 1.43.0,
-  APK `75cb7e6`) · **main = v1.45.0** (tag `v1.45.0`, merge `0022ded`: clip mở app theo dịp lễ, bắt
-  đầu với Halloween 24 đến 31/10; APK nghiệm thu `bad976c` ở `releases/`, chưa lên máy Gú) · cập
-  nhật 2026-10-26
+- **App** *(Mac ghi dòng này)*: **Prod (máy Gú) = v1.45.0** (cài trước 2026-10-31, APK `bad976c`) ·
+  **main = v1.46.0** (tag `v1.46.0`, merge `985f7ff`: clip mở app mùa Noel, phát từ 1/11 tới hết
+  31/12; APK nghiệm thu `432988c` ở `releases/`, chưa lên máy Gú) · cập nhật 2026-11-01
 
 - **Worker** *(Atomman ghi dòng này)*: v0.20.2 (OCR trang ảnh: QA + Prod đã bật, tồn đã xong) · cập nhật 2026-10-08
 
@@ -480,6 +479,53 @@ Obsidian. File này dành cho huynh (và cả hai CC khi cần dựng lại) —
     trong RAM vật lý; (4) máy `status normal`, free 3.98 GB → không có áp lực buộc trả thêm.
     → Con số "giữ lại" là **PSS kế toán**, RAM vật lý thực bị chiếm nhỏ hơn nhiều. *Phép thử tuyệt
     đối (chưa cần chạy):* ép áp lực bộ nhớ thật rồi đo lại — chỉ làm nếu sau này thấy máy Gú ì.
+- **v1.46.0: clip mở app mùa Noel (1/11).** Nhánh `feat/noel-clip` rồi `release/1.46.0`.
+  `OpeningClip.NOEL` phát từ 1/11 tới hết 31/12, nhân vật ông già Noel. Ban đầu định phát từ 1/12
+  cho thành bất ngờ; huynh đổi ý cùng ngày vì Gú muốn có không khí Noel ngay sau Halloween, nên ghi
+  chú cho Pé nói thẳng Noel tới sớm.
+  - **Verify:** vitest 520/520, JUnit 37/37 (`OpeningClip` 6), lint 0 lỗi, tsc. Hai máy test để ngày
+    1/11. APK release 1.46.0 sha1 `432988c…` (10 891 869 B, hơn 1.45.0 khoảng 2,35 MB, cất ở
+    `releases/`; bản build đầu `6880c86` phát Noel từ 1/12, đã thay, chưa từng lên máy Gú) cài đè
+    trên UBS1 + dGen1, mở bằng `monkey`: clip Noel chạy trên **cả hai**. Bảng "Có gì mới" hiện mục
+    1.46.0 trên cả hai ở bản build đầu (cùng version nên bản sau không hiện lại); câu chữ mới kiểm
+    trong Cài đặt > "Có gì mới" trên UBS1. Đo 3 lượt trên UBS1 (chạm icon ở launcher): Trang chủ
+    đứng yên 4,54 · 4,57 · 4,58 s (trung vị 4,57 s, ngang 1.44.1 và 1.45.0); trong thân clip khoảng
+    dài nhất không có khung mới 0,16 đến 0,18 s, cuối đoạn vẫy có khoảng 0,26 đến 0,28 s như các bản
+    trước; PSS app giây 13 khoảng 100,8 MB.
+    **e2e 10/10 · 5 ph 15 s · $0 · Haiku 5.5 (không gọi model) · app v1.46.0.**
+  - **Nguồn clip Noel:** Grok Imagine trong Grok chat, hai bước như clip Halloween, đạt ngay lượt
+    đầu, huynh duyệt 1/11. Bước 1 (sửa ảnh, tải lên khung đầu clip mặc định, 720 × 1280), prompt
+    nguyên văn: "Edit this image and keep everything else exactly the same: the panda's pose,
+    position, size and face, the wooden double doors, the floor, the lighting and the framing. Dress
+    the panda for Christmas as a cute little Santa: a red Santa hat with white fur trim and a white
+    pom-pom, worn on top of its white curled judge's wig so the wig curls still show under the hat;
+    a red coat with white fur trim and a black belt with a gold buckle; a small golden jingle bell
+    on a red ribbon held in its raised paw near the door; the brown book under its other arm is now
+    wrapped as a present in red paper with a green ribbon bow. No beard: keep the panda's face fully
+    visible. Cute and cozy. Same glossy 3D toy style. No text anywhere. Vertical 9:16, 720 x 1280."
+    Bước 2 (video từ ảnh chọn ở bước 1), prompt nguyên văn: "Animate this image as a vertical 9:16
+    video, about 6 seconds. Start exactly from this image. Locked-off static camera outside the
+    doorway: no zoom, no pan, no cuts, the camera never moves through the door. Keep the panda
+    exactly as in the image: glossy 3D toy panda, red Santa hat with white fur over its white curled
+    judge's wig, red coat with white fur trim and a black belt, golden jingle bell in one paw, a
+    present in red paper with a green bow under the other arm, pink cheeks, no beard. The panda
+    rings the bell at the doors; golden sparkles and tiny snowflakes swirl out of the bell. The two
+    doors are solid rigid wooden leaves hinged on their outer edges: by magic, the left leaf swings
+    inward to the left and the right leaf swings inward to the right, away from the camera, so a gap
+    opens in the middle and widens. The doors never slide sideways, fold, bend, split, shrink or
+    move toward the camera. When open, both leaves rest against the inside walls and the door frame
+    stays visible at the edges. Inside is a cozy library decorated for Christmas: tall bookshelves
+    with green garlands and red ribbons, a tall Christmas tree with warm fairy lights and a gold
+    star, small wrapped presents under the tree, a long reading table with candles, snow gently
+    falling outside a tall arched window, warm golden light. The panda walks two steps through the
+    middle gap, just past the threshold, turns around to face the camera, smiles and waves with the
+    bell while a few snowflakes sparkle around it, then stands still for the last second. No text,
+    no extra characters." Ra 720 × 1280, 24 hình/giây, 6,04 s, có tiếng (bỏ khi cắt), không có chữ.
+    Cắt bằng `scripts/make-opening-video.sh <nguồn> noel` (1,5 · 1,45 · 1,4 lần, 4,20 s, 2,08 MB).
+    Clip gốc KHÔNG commit.
+  - **Để lại:** Tết chưa làm. Clip Halloween vẫn trong APK (tự phát lại từ 24/10 năm sau). Ở dGen1
+    viên trạng thái đồng bộ ghi "Chưa thấy Atomman" lúc kiểm (UBS1 "Đã đồng bộ"); không liên quan
+    bản này.
 - **v1.45.0: clip mở app theo dịp lễ, bắt đầu với Halloween (26/10).** Nhánh `feat/holiday-clips`
   rồi `release/1.45.0`. `OpeningClip` (Java thuần) chọn clip theo ngày trên máy: từ 24 tới hết 31/10
   phát clip Halloween, ngày khác phát clip mặc định; hết lễ tự về clip mặc định, không cần bản cập
