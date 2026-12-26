@@ -4,8 +4,9 @@
 Obsidian. File này dành cho huynh (và cả hai CC khi cần dựng lại) — không phải tài liệu cho Gú.*
 
 - **App** *(Mac ghi dòng này)*: **Prod (máy Gú) = v1.45.0** (cài trước 2026-10-31, APK `bad976c`) ·
-  **main = v1.46.0** (tag `v1.46.0`, merge `985f7ff`: clip mở app mùa Noel, phát từ 1/11 tới hết
-  31/12; APK nghiệm thu `432988c` ở `releases/`, chưa lên máy Gú) · cập nhật 2026-11-01
+  **main = v1.47.0** (tag `v1.47.0`, merge `e17f878`: clip mở app Tết phát 31/12/2026 tới hết
+  20/2/2027, hết báo nhầm "Tài liệu quá nặng" khi app ở nền; APK nghiệm thu `0a9eb17` ở
+  `releases/`, chưa lên máy Gú) · cập nhật 2026-12-26
 
 - **Worker** *(Atomman ghi dòng này)*: v0.20.2 (OCR trang ảnh: QA + Prod đã bật, tồn đã xong) · cập nhật 2026-10-08
 
@@ -479,6 +480,58 @@ Obsidian. File này dành cho huynh (và cả hai CC khi cần dựng lại) —
     trong RAM vật lý; (4) máy `status normal`, free 3.98 GB → không có áp lực buộc trả thêm.
     → Con số "giữ lại" là **PSS kế toán**, RAM vật lý thực bị chiếm nhỏ hơn nhiều. *Phép thử tuyệt
     đối (chưa cần chạy):* ép áp lực bộ nhớ thật rồi đo lại — chỉ làm nếu sau này thấy máy Gú ì.
+- **v1.47.0: clip mở app dịp Tết 2027 (26/12).** Nhánh `feat/tet-clip` rồi `release/1.47.0`.
+  `OpeningClip.TET` phát từ 31/12/2026 tới hết 20/2/2027 (panda xông đất); `forDate` nhận thêm năm
+  vì Tết theo âm lịch. Riêng năm 2026 clip Noel dừng sau 30/12.
+  - **Verify:** vitest 520/520, JUnit 44/44 (`OpeningClip` 9, `RendererLoss` 4), lint 0 lỗi, tsc.
+    Hai máy test để ngày 26/12. APK release 1.47.0 sha1 `0a9eb17…` (12 637 511 B, hơn 1.46.0 khoảng
+    1,75 MB, cất ở `releases/`; bản build đầu `7baa492` chưa có bản sửa dưới đây, đã thay, chưa từng
+    lên máy Gú) cài đè trên UBS1 + Redmi Note 9S: clip Noel chạy và bảng "Có gì mới" hiện mục 1.47.0
+    trên **cả hai** (UBS1 xem bảng ở bản build đầu, cùng câu chữ). Clip Tết **chưa phát trên máy**
+    (chưa tới 31/12, không đổi ngày máy): kiểm bằng JUnit và xem thẳng file. Không đo lại thời gian
+    mở app.
+    **e2e 10/10 · 5 ph 6 s · app v1.47.0 (UBS1).**
+  - **Sửa báo nhầm "Tài liệu quá nặng":** lộ ra khi nghiệm thu bản build đầu trên UBS1 (lần mở đầu
+    báo nhầm và mất clip). Android dọn renderer lúc app ở nền, app bật cờ `viewer_crash` và dựng lại
+    ngay, rồi lại bị dọn. Giờ mất ở nền thì im lặng, quay lại app mới dựng lại (`RendererLoss`).
+    Kiểm trên UBS1 bằng `adb shell am crash <pid renderer>`: quay lại app, mở lạnh, share file vào
+    sau khi mất ở nền, và mất khi đang trên màn (vẫn báo); Redmi kiểm ca quay lại app. Chưa kiểm với
+    PDF nặng thật và chưa chờ Android tự dọn.
+  - **Nguồn clip Tết:** Grok Imagine trong Grok chat, hai bước như clip Noel, huynh duyệt 26/12.
+    Bước 1 (sửa ảnh, tải lên khung đầu clip mặc định, 720 × 1280), prompt soạn sẵn: "Edit this image
+    and keep everything else exactly the same: the panda's pose, position, size and face, the wooden
+    double doors, the floor, the lighting and the framing. Dress the panda for Vietnamese Lunar New
+    Year (Tet): a traditional Vietnamese red ao dai for men, a long brocade tunic with a standing
+    collar, gold trim and a subtle woven gold flower pattern; a traditional Vietnamese khan dong, a
+    round ring-shaped turban of neatly wrapped red fabric with a thin gold edge, worn on top of its
+    white curled judge's wig so the wig curls still show under it; a short branch of bright yellow
+    Vietnamese apricot blossoms (hoa mai, five round petals) held in its raised paw near the door;
+    the brown book under its other arm is replaced by a small stack of plain red lucky money
+    envelopes with a thin gold border and nothing written on them. Keep the panda's face fully
+    visible. Cute and cozy. Same glossy 3D toy style. No text, letters or characters anywhere.
+    Vertical 9:16, 720 x 1280." Bước 2 (video từ ảnh chọn ở bước 1), prompt soạn sẵn: "Animate this
+    image as a vertical 9:16 video, about 6 seconds. Start exactly from this image. Locked-off
+    static camera outside the doorway: no zoom, no pan, no cuts, the camera never moves through the
+    door. Keep the panda exactly as in the image: glossy 3D toy panda, red ring-shaped Vietnamese
+    turban over its white curled judge's wig, long red ao dai with gold trim, branch of yellow
+    apricot blossoms in one paw, a small stack of plain red envelopes under the other arm, pink
+    cheeks. The panda waves the blossom branch once at the doors; golden sparkles and yellow petals
+    swirl out of the branch. The two doors are solid rigid wooden leaves hinged on their outer
+    edges: by magic, the left leaf swings inward to the left and the right leaf swings inward to the
+    right, away from the camera, so a gap opens in the middle and widens. The doors never slide
+    sideways, fold, bend, split, shrink or move toward the camera. When open, both leaves rest
+    against the inside walls and the door frame stays visible at the edges. Inside is a cozy library
+    decorated for Vietnamese Lunar New Year: tall bookshelves, a large yellow apricot blossom tree
+    in a ceramic pot, round red silk lanterns hanging from the ceiling, a long wooden table with
+    square banh chung rice cakes wrapped in green leaves, a whole watermelon and a small white
+    ceramic goat figurine, bright spring morning sunlight through a tall arched window, warm golden
+    light. The panda walks two steps through the middle gap, just past the threshold, turns around
+    to face the camera, smiles and waves with the blossom branch while a few yellow petals drift
+    down around it, then stands still for the last second. No text, no writing on the lanterns or
+    envelopes, no firecrackers, no extra characters." Ra 704 × 1280, 24 hình/giây, 6,04 s, có tiếng
+    (bỏ khi cắt), không có chữ. Cắt bằng `scripts/make-opening-video.sh <nguồn> tet` (tới 1,25 s tua
+    1,6 lần, phần còn lại 1,4 lần, 4,20 s, 1,52 MB). Clip gốc KHÔNG commit.
+  - **Để lại:** UBS1 ghi "Chưa thấy Atomman" lúc kiểm, Redmi "Đã đồng bộ"; chưa tìm nguyên nhân.
 - **v1.46.0: clip mở app mùa Noel (1/11).** Nhánh `feat/noel-clip` rồi `release/1.46.0`.
   `OpeningClip.NOEL` phát từ 1/11 tới hết 31/12, nhân vật ông già Noel. Ban đầu định phát từ 1/12
   cho thành bất ngờ; huynh đổi ý cùng ngày vì Gú muốn có không khí Noel ngay sau Halloween, nên ghi
