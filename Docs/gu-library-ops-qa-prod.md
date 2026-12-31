@@ -3,10 +3,11 @@
 ***Bản hợp nhất** — nguồn chân lý duy nhất, phải khớp về cả repo app, repo worker lẫn
 Obsidian. File này dành cho huynh (và cả hai CC khi cần dựng lại) — không phải tài liệu cho Gú.*
 
-- **App** *(Mac ghi dòng này)*: **Prod (máy Gú) = v1.45.0** (cài trước 2026-10-31, APK `bad976c`) ·
-  **main = v1.47.0** (tag `v1.47.0`, merge `e17f878`: clip mở app Tết phát 31/12/2026 tới hết
-  20/2/2027, hết báo nhầm "Tài liệu quá nặng" khi app ở nền; APK nghiệm thu `0a9eb17` ở
-  `releases/`, chưa lên máy Gú) · cập nhật 2026-12-26
+- **App** *(Mac ghi dòng này)*: **Prod (máy Gú) = v1.47.0** (huynh báo đã cài, 2027-01-01, không
+  ghi ngày cài cụ thể; APK `0a9eb17`; clip Tết đã chạy trên máy Gú) ·
+  **main = v1.48.0** (tag `v1.48.0`, merge `3dfa313`: theme Tết 2027 tới hết 20/2/2027 và công
+  tắc "Trang trí dịp lễ"; APK nghiệm thu `d04cd8b` ở `releases/`, chưa lên máy Gú) ·
+  cập nhật 2027-01-01
 
 - **Worker** *(Atomman ghi dòng này)*: v0.20.2 (OCR trang ảnh: QA + Prod đã bật, tồn đã xong) · cập nhật 2026-10-08
 
@@ -480,6 +481,17 @@ Obsidian. File này dành cho huynh (và cả hai CC khi cần dựng lại) —
     trong RAM vật lý; (4) máy `status normal`, free 3.98 GB → không có áp lực buộc trả thêm.
     → Con số "giữ lại" là **PSS kế toán**, RAM vật lý thực bị chiếm nhỏ hơn nhiều. *Phép thử tuyệt
     đối (chưa cần chạy):* ép áp lực bộ nhớ thật rồi đo lại — chỉ làm nếu sau này thấy máy Gú ì.
+- **v1.48.0: theme Tết 2027 (1/1/2027).** Nhánh `feat/tet-theme` rồi `release/1.48.0`. Đồ Tết ở
+  Trang chủ, Tìm, Thêm, Cài đặt từ 31/12/2026 tới hết 20/2/2027; công tắc "Trang trí dịp lễ" mặc
+  định bật, tắt cả đồ trang trí lẫn clip lễ.
+  - **Verify:** vitest 606/606, JUnit 48/48, lint 0 lỗi, tsc. APK release 1.48.0 sha1 `d04cd8b…`
+    (13 058 389 B, hơn 1.47.0 khoảng 0,42 MB, cất ở `releases/`) cài đè trên UBS1 + Redmi Note 9S:
+    clip Tết tự phát, đồ Tết đủ trên các màn, bảng "Có gì mới" hiện mục 1.48.0 trên **cả hai**.
+    Tắt và bật công tắc rồi mở lạnh kiểm ở bản build thử trước đó cùng ngày (phần công tắc và clip
+    không đổi từ đó). Đo liền nhau trên UBS1, 3 lượt mỗi bản, mở lạnh tới Trang chủ gồm clip:
+    1.47.0 4,53 đến 4,55 s, 1.48.0 4,54 đến 4,59 s. Cuộn Trang chủ: 0,77% khung giật (1.47.0: 0,38
+    đến 1,15%).
+    **e2e 10/10 · 5 ph 1 s · app v1.48.0 (UBS1).**
 - **v1.47.0: clip mở app dịp Tết 2027 (26/12).** Nhánh `feat/tet-clip` rồi `release/1.47.0`.
   `OpeningClip.TET` phát từ 31/12/2026 tới hết 20/2/2027 (panda xông đất); `forDate` nhận thêm năm
   vì Tết theo âm lịch. Riêng năm 2026 clip Noel dừng sau 30/12.
