@@ -5,8 +5,9 @@ Obsidian. File này dành cho huynh (và cả hai CC khi cần dựng lại) —
 
 - **App** *(Mac ghi dòng này)*: **Prod (máy Gú) = v1.47.0** (huynh báo đã cài, 2027-01-01, không
   ghi ngày cài cụ thể; APK `0a9eb17`; clip Tết đã chạy trên máy Gú) ·
-  **main = v1.48.0** (tag `v1.48.0`, merge `3dfa313`: theme Tết 2027 tới hết 20/2/2027 và công
-  tắc "Trang trí dịp lễ"; APK nghiệm thu `d04cd8b` ở `releases/`, chưa lên máy Gú) ·
+  **main = v1.49.0** (tag `v1.49.0`, merge `d7ede90`: mỗi ngày một câu hỏi luật Tết ở màn Tìm
+  tới hết 20/2/2027, gồm cả theme Tết của 1.48.0; APK nghiệm thu `fefe986` ở `releases/`, chưa lên
+  máy Gú) ·
   cập nhật 2027-01-01
 
 - **Worker** *(Atomman ghi dòng này)*: v0.20.2 (OCR trang ảnh: QA + Prod đã bật, tồn đã xong) · cập nhật 2026-10-08
@@ -481,6 +482,17 @@ Obsidian. File này dành cho huynh (và cả hai CC khi cần dựng lại) —
     trong RAM vật lý; (4) máy `status normal`, free 3.98 GB → không có áp lực buộc trả thêm.
     → Con số "giữ lại" là **PSS kế toán**, RAM vật lý thực bị chiếm nhỏ hơn nhiều. *Phép thử tuyệt
     đối (chưa cần chạy):* ép áp lực bộ nhớ thật rồi đo lại — chỉ làm nếu sau này thấy máy Gú ì.
+- **v1.49.0: câu hỏi luật ngày Tết ở màn Tìm (1/1/2027).** Nhánh `feat/tet-laws` rồi
+  `release/1.49.0`. Mỗi ngày một câu lúc ô tìm trống, tới hết 20/2/2027; điều luật tìm trong chỉ mục
+  theo nhãn và câu trích, chạm là mở đúng trang; theo công tắc "Trang trí dịp lễ".
+  - **Verify:** vitest 656/656, JUnit 48/48, lint 0 lỗi, tsc. APK release 1.49.0 sha1 `fefe986…`
+    (13 061 849 B, hơn 1.48.0 khoảng 3 KB, cất ở `releases/`) cài đè trên UBS1 + Redmi Note 9S:
+    bảng "Có gì mới" hiện mục 1.49.0, chạm câu hỏi mở đúng trang trên **cả hai**. Bàn phím, công
+    tắc, ra nền và quay lại kiểm ở bản build thử trước đó cùng ngày (sau đó chỉ đổi lời một câu).
+    Mở màn Tìm trên UBS1, 3 lượt mỗi bản: 1.48.0 1,87 đến 1,96 s, bản thử 1,92 đến 1,97 s.
+    Chưa thấy trên máy thật: 11 câu lao động và thương mại (kho QA không có hai luật này) và câu
+    của các ngày khác.
+    **e2e 10/10 · 4 ph 51 s · app v1.49.0 (UBS1).**
 - **v1.48.0: theme Tết 2027 (1/1/2027).** Nhánh `feat/tet-theme` rồi `release/1.48.0`. Đồ Tết ở
   Trang chủ, Tìm, Thêm, Cài đặt từ 31/12/2026 tới hết 20/2/2027; công tắc "Trang trí dịp lễ" mặc
   định bật, tắt cả đồ trang trí lẫn clip lễ.
