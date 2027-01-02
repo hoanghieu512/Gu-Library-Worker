@@ -3,12 +3,11 @@
 ***Bản hợp nhất** — nguồn chân lý duy nhất, phải khớp về cả repo app, repo worker lẫn
 Obsidian. File này dành cho huynh (và cả hai CC khi cần dựng lại) — không phải tài liệu cho Gú.*
 
-- **App** *(Mac ghi dòng này)*: **Prod (máy Gú) = v1.47.0** (huynh báo đã cài, 2027-01-01, không
-  ghi ngày cài cụ thể; APK `0a9eb17`; clip Tết đã chạy trên máy Gú) ·
+- **App** *(Mac ghi dòng này)*: **Prod (máy Gú) = v1.49.0** (huynh báo đã cài, 2027-01-02, không
+  ghi ngày cài cụ thể; APK `fefe986`; đi thẳng từ v1.47.0, bỏ qua v1.48.0) ·
   **main = v1.49.0** (tag `v1.49.0`, merge `d7ede90`: mỗi ngày một câu hỏi luật Tết ở màn Tìm
-  tới hết 20/2/2027, gồm cả theme Tết của 1.48.0; APK nghiệm thu `fefe986` ở `releases/`, chưa lên
-  máy Gú) ·
-  cập nhật 2027-01-01
+  tới hết 20/2/2027, gồm cả theme Tết của 1.48.0; APK nghiệm thu `fefe986` ở `releases/`) ·
+  cập nhật 2027-01-02
 
 - **Worker** *(Atomman ghi dòng này)*: v0.20.2 (OCR trang ảnh: QA + Prod đã bật, tồn đã xong) · cập nhật 2026-10-08
 
